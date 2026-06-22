@@ -1,0 +1,227 @@
+/* ============================================================
+   BAD INFLUENCE — Design Tokens
+   Tailwind v4 (CSS-first) + shadcn/ui compatible.
+   Dark-mode first. Premium monochrome + Venom accent + Siren (semantic red).
+   Single source of truth: change a token, the whole system updates.
+   ============================================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- RAW BRAND PALETTE (the truth) ---------- */
+:root {
+  /* Monochrome base */
+  --void:       #0A0A0B; /* primary bg */
+  --ink:        #121214; /* cards / raised */
+  --smoke:      #1C1C1F; /* borders / inputs */
+  --ash:        #6B6B70; /* muted text */
+  --bone:       #F5F3EF; /* primary text (warm off-white) */
+  --paper:      #FCFBF8; /* light editorial bg */
+
+  /* Signature accent — VENOM (acid lime) */
+  --venom:      #C8FF00;
+  --venom-dim:  #A3CC00;
+
+  /* Semantic — SIREN (urgency ONLY) */
+  --siren:      #FF2D2D;
+  --siren-soft: #2A0E0E;
+
+  /* Functional */
+  --success:    #00E5A0;
+  --warn:       #FFB020;
+
+  /* Motion */
+  --ease-out-expo:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --dur-micro:      120ms;
+  --dur-standard:   220ms;
+  --dur-expressive: 360ms;
+  --dur-cinematic:  600ms;
+
+  /* Radius — brutalist by default */
+  --radius: 0px;
+  --radius-input: 4px;
+}
+
+/* ---------- SEMANTIC TOKENS (shadcn/ui contract) ----------
+   Dark is the default brand surface. */
+:root,
+.dark {
+  --background:            var(--void);
+  --foreground:            var(--bone);
+
+  --card:                  var(--ink);
+  --card-foreground:       var(--bone);
+
+  --popover:               var(--ink);
+  --popover-foreground:    var(--bone);
+
+  /* Primary action = VENOM, text on it = VOID */
+  --primary:               var(--venom);
+  --primary-foreground:    var(--void);
+
+  --secondary:             var(--smoke);
+  --secondary-foreground:  var(--bone);
+
+  --muted:                 var(--smoke);
+  --muted-foreground:      var(--ash);
+
+  --accent:                var(--smoke);
+  --accent-foreground:     var(--bone);
+
+  /* Destructive / urgency = SIREN */
+  --destructive:            var(--siren);
+  --destructive-foreground: var(--bone);
+
+  --border:                var(--smoke);
+  --input:                 var(--smoke);
+  --ring:                  var(--venom);
+
+  --success-foreground:    var(--success);
+  --warning-foreground:    var(--warn);
+}
+
+/* Optional light editorial mode (rare — lore/lookbook) */
+.light {
+  --background:           var(--paper);
+  --foreground:           var(--void);
+  --card:                 #FFFFFF;
+  --card-foreground:      var(--void);
+  --popover:              #FFFFFF;
+  --popover-foreground:   var(--void);
+  --primary:              var(--void);
+  --primary-foreground:   var(--bone);
+  --secondary:            #ECEAE4;
+  --secondary-foreground: var(--void);
+  --muted:                #ECEAE4;
+  --muted-foreground:     #57565B;
+  --accent:               #ECEAE4;
+  --accent-foreground:    var(--void);
+  --border:               #E2DFD8;
+  --input:                #E2DFD8;
+  --ring:                 var(--venom-dim);
+}
+
+/* ---------- TAILWIND THEME MAPPING (v4 @theme inline) ----------
+   Exposes tokens as utilities: bg-background, text-foreground,
+   bg-primary, text-venom, border-border, font-display, etc. */
+@theme inline {
+  --color-background:           var(--background);
+  --color-foreground:           var(--foreground);
+  --color-card:                 var(--card);
+  --color-card-foreground:      var(--card-foreground);
+  --color-popover:              var(--popover);
+  --color-popover-foreground:   var(--popover-foreground);
+  --color-primary:              var(--primary);
+  --color-primary-foreground:   var(--primary-foreground);
+  --color-secondary:            var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted:                var(--muted);
+  --color-muted-foreground:     var(--muted-foreground);
+  --color-accent:               var(--accent);
+  --color-accent-foreground:    var(--accent-foreground);
+  --color-destructive:          var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border:               var(--border);
+  --color-input:                var(--input);
+  --color-ring:                 var(--ring);
+
+  /* Brand-named colors (use directly: text-venom, bg-siren) */
+  --color-void:     var(--void);
+  --color-ink:      var(--ink);
+  --color-smoke:    var(--smoke);
+  --color-ash:      var(--ash);
+  --color-bone:     var(--bone);
+  --color-venom:    var(--venom);
+  --color-venom-dim:var(--venom-dim);
+  --color-siren:    var(--siren);
+  --color-success:  var(--success);
+  --color-warn:     var(--warn);
+
+  /* Type families (wire to next/font CSS vars in layout.tsx) */
+  --font-display: var(--font-display), "Archivo Expanded", system-ui, sans-serif;
+  --font-sans:    var(--font-sans), "Geist", system-ui, sans-serif;
+  --font-mono:    var(--font-mono), "Geist Mono", ui-monospace, monospace;
+
+  /* Fluid type scale */
+  --text-display-mega: clamp(3.5rem, 12vw, 10rem);   /* 56 → 160 */
+  --text-display-1:    clamp(2.5rem, 8vw, 6rem);      /* 40 → 96  */
+  --text-display-2:    clamp(2rem, 6vw, 4rem);        /* 32 → 64  */
+
+  --radius: var(--radius);
+
+  --ease-out-expo:     var(--ease-out-expo);
+  --ease-in-out-quart: var(--ease-in-out-quart);
+}
+
+/* ---------- BASE LAYER ---------- */
+@layer base {
+  * { @apply border-border; }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv01";
+    /* film grain = hand-crafted, premium */
+    background-image: var(--grain, none);
+  }
+
+  /* Display & mono labels are always uppercase + tight/wide tracking */
+  .font-display { font-family: var(--font-display); letter-spacing: -0.03em; line-height: 0.9; text-transform: uppercase; font-stretch: 125%; font-weight: 800; }
+  .font-mono    { font-family: var(--font-mono); }
+
+  /* Mono label utility: prices, stock, system text */
+  .mono-label { @apply font-mono uppercase; letter-spacing: 0.12em; font-size: 0.75rem; }
+
+  /* Selection + focus = brand */
+  ::selection { background: var(--venom); color: var(--void); }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  /* Headings default to display feel */
+  h1, h2, h3 { @apply font-display; }
+}
+
+/* ---------- BRAND UTILITIES / EFFECTS ---------- */
+@layer utilities {
+  /* Subtle film-grain overlay (apply to a fixed full-screen layer) */
+  .grain::after {
+    content: "";
+    position: fixed; inset: 0; z-index: 50; pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Venom shimmer for skeleton loaders */
+  .shimmer {
+    background: linear-gradient(90deg, var(--smoke) 0%, color-mix(in srgb, var(--venom) 12%, var(--smoke)) 50%, var(--smoke) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s var(--ease-in-out-quart) infinite;
+  }
+  @keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+  /* Announcement marquee */
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Hero indicator progress fill */
+  @keyframes hero-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  /* CTA fill-sweep on hover */
+  .sweep { position: relative; overflow: hidden; z-index: 0; }
+  .sweep::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--venom); transform: translateX(-101%);
+    transition: transform var(--dur-standard) var(--ease-out-expo);
+  }
+  .sweep:hover::before { transform: translateX(0); }
+
+  /* Mask reveal (product/text reveal on scroll — pair with JS to add .in) */
+  .reveal { clip-path: inset(100% 0 0 0); transition: clip-path var(--dur-cinematic) var(--ease-out-expo); }
+  .reveal.in { clip-path: inset(0 0 0 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; }
+}
